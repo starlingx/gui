@@ -22,6 +22,7 @@ NEEDS_MSGFMT = unittest.skipUnless(
 PRINTF_RE = re.compile(r'%(?:\(\w+\))?[-+ #0]*\d*(?:\.\d+)?[sdifrxX]')
 FORMAT_FIELD_RE = re.compile(r'\{\w*\}')
 HTML_TAG_RE = re.compile(r'</?\s*(\w+)[^>]*>')
+PLACEHOLDER_LABEL_RE = re.compile(r'^<[^<>]+>$')
 STRING_RE = re.compile(r'^"(.*)"$')
 KEYWORD_RE = re.compile(r'^(msgctxt|msgid_plural|msgid|msgstr(?:\[\d+\])?)\s*'
                         r'(".*")?$')
@@ -67,6 +68,10 @@ def _unescape(value):
 def structure(text):
     """Multisets of placeholders and HTML tag names (never the wording)."""
     text = text.replace('%%', '')
+    if PLACEHOLDER_LABEL_RE.match(text.strip()):
+        # A whole string in angle brackets, such as "<Select type>", is a
+        # dropdown label rather than markup, so translating it is expected.
+        text = text.strip()[1:-1]
     return (collections.Counter(PRINTF_RE.findall(text)),
             collections.Counter(FORMAT_FIELD_RE.findall(text)),
             collections.Counter(HTML_TAG_RE.findall(text)))
@@ -185,6 +190,15 @@ class SeededCatalogTest(unittest.TestCase):
         self.assertEqual(1, len(structure_problems(entries)))
         entries = parse_po('msgid "<b>x</b>"\nmsgstr "<b>y</b>"\n')
         self.assertEqual([], structure_problems(entries))
+
+    def test_translated_angle_bracket_label_is_not_markup(self):
+        entries = parse_po(
+            'msgid "<Select type>"\nmsgstr "<\u9009\u62e9\u7c7b\u578b>"\n')
+        self.assertEqual([], structure_problems(entries))
+        entries = parse_po('msgid "<b>"\nmsgstr "<i>"\n')
+        self.assertEqual([], structure_problems(entries))
+        entries = parse_po('msgid "<b>x</b>"\nmsgstr "<i>x</i>"\n')
+        self.assertEqual(1, len(structure_problems(entries)))
 
     def test_parser_handles_plural_and_continuations(self):
         entries = parse_po(

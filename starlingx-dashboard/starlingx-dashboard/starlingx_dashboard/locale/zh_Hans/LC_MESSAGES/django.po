@@ -1109,10 +1109,10 @@ msgid ""
 msgstr ""
 "<b>警告</b>：这将导致主机 '%s' 上的服务发生不受控的切换。\n"
 "\n"
-"为避免服务中断，请点击 'Cancel' 并使用 'Lock Host' 将资源平稳地从此主机迁移"
-"走。仅当 'Lock Host' 失败且此主机必须被锁定时，才使用 'Force Lock Host'。\n"
+"为避免服务中断，请点击“取消”并使用“锁定主机”将资源平稳地从此主机迁移走。仅当"
+"“锁定主机”失败且此主机必须被锁定时，才使用“强制锁定主机”。\n"
 "\n"
-"如果继续，此操作将被记录且无法撤消。"
+"如果继续，此操作将被记录且无法撤销。"
 
 #: starlingx_dashboard/dashboards/admin/inventory/tables.py:232
 #, python-format
@@ -1128,10 +1128,10 @@ msgid ""
 msgstr ""
 "<b>警告</b>：这将导致当前使用 '%s' 上资源的所有应用程序发生服务中断。\n"
 "\n"
-"为避免服务中断，请点击 'Cancel' 并使用 'Lock Host' 将资源平稳地从此主机迁移"
-"走。仅当 'Lock Host' 失败且此主机必须被锁定时，才使用 'Force Lock Host'。\n"
+"为避免服务中断，请点击“取消”并使用“锁定主机”将资源平稳地从此主机迁移走。仅当"
+"“锁定主机”失败且此主机必须被锁定时，才使用“强制锁定主机”。\n"
 "\n"
-"如果继续，此操作将被记录且无法撤消。"
+"如果继续，此操作将被记录且无法撤销。"
 
 #: starlingx_dashboard/dashboards/admin/inventory/tables.py:243
 #, python-format
@@ -1147,10 +1147,10 @@ msgid ""
 msgstr ""
 "<b>警告</b>：这将导致主机 '%s' 上的存储服务发生不受控的丢失。\n"
 "\n"
-"为避免服务中断，请点击 'Cancel' 并使用 'Lock Host' 将资源平稳地从此主机迁移"
-"走。仅当 'Lock Host' 失败且此主机必须被锁定时，才使用 'Force Lock Host'。\n"
+"为避免服务中断，请点击“取消”并使用“锁定主机”将资源平稳地从此主机迁移走。仅当"
+"“锁定主机”失败且此主机必须被锁定时，才使用“强制锁定主机”。\n"
 "\n"
-"如果继续，此操作将被记录且无法撤消。"
+"如果继续，此操作将被记录且无法撤销。"
 
 #: starlingx_dashboard/dashboards/admin/inventory/tables.py:263
 msgid "Unlock Host"
@@ -1185,10 +1185,10 @@ msgid ""
 msgstr ""
 "<b>警告</b>：这将使 '%s' 进入异常状态，可能需要重新安装或擦除磁盘。\n"
 "\n"
-"为避免此情况，请点击 'Cancel' 并使用 'Unlock Host'。仅当 'Unlock Host' 失败且"
-"此主机必须被解锁时，才使用 'Force Unlock Host'。\n"
+"为避免此情况，请点击“取消”并使用“解锁主机”。仅当“解锁主机”失败且此主机必须被"
+"解锁时，才使用“强制解锁主机”。\n"
 "\n"
-"如果继续，此操作将被记录且无法撤消。"
+"如果继续，此操作将被记录且无法撤销。"
 
 #: starlingx_dashboard/dashboards/admin/inventory/tables.py:336
 msgid "Power On Host"
@@ -1228,12 +1228,12 @@ msgstr[0] "已重新安装主机"
 #: starlingx_dashboard/dashboards/admin/inventory/tables.py:490
 msgid "Swact Host"
 msgid_plural "Swact Hosts"
-msgstr[0] "主备切换主机"
+msgstr[0] "主备切换"
 
 #: starlingx_dashboard/dashboards/admin/inventory/tables.py:498
 msgid "Swact Initiated Host"
 msgid_plural "Swact Initiated Hosts"
-msgstr[0] "已发起主备切换主机"
+msgstr[0] "已发起主备切换"
 
 #: starlingx_dashboard/dashboards/admin/inventory/tables.py:522
 msgid "Deploy Software"
@@ -2010,7 +2010,7 @@ msgstr "pci-sriov"
 #: starlingx_dashboard/dashboards/admin/inventory/interfaces/forms.py:113
 #: starlingx_dashboard/dashboards/admin/inventory/interfaces/forms.py:712
 msgid "<Select interface type>"
-msgstr "<Select interface type>"
+msgstr "<选择接口类型>"
 
 #: starlingx_dashboard/dashboards/admin/inventory/interfaces/forms.py:114
 #: starlingx_dashboard/dashboards/admin/inventory/interfaces/forms.py:714
@@ -2034,7 +2034,7 @@ msgstr "ethernet"
 
 #: starlingx_dashboard/dashboards/admin/inventory/interfaces/forms.py:121
 msgid "<Select driver type>"
-msgstr "<Select driver type>"
+msgstr "<选择驱动类型>"
 
 #: starlingx_dashboard/dashboards/admin/inventory/interfaces/forms.py:122
 msgid "netdevice"
@@ -2932,7 +2932,7 @@ msgstr "设备类型"
 
 #: starlingx_dashboard/dashboards/admin/inventory/sensors/forms.py:29
 msgid "<Select Sensor Data type>"
-msgstr "<Select Sensor Data type>"
+msgstr "<选择传感器数据类型>"
 
 #: starlingx_dashboard/dashboards/admin/inventory/sensors/forms.py:30
 #: starlingx_dashboard/dashboards/admin/inventory/sensors/forms.py:110
@@ -3129,7 +3129,7 @@ msgstr "传感器组中的传感器。"
 
 #: starlingx_dashboard/dashboards/admin/inventory/sensors/tables.py:230
 msgid "Sensor Handling Actions"
-msgstr "传感器处理动作"
+msgstr "传感器处理操作"
 
 #: starlingx_dashboard/dashboards/admin/inventory/sensors/tables.py:231
 msgid "Actions performed on Sensor Event."
